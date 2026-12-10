@@ -287,7 +287,7 @@ move to QUIC or gRPC.
 ## References
 
 - [LIP specification](../spec/lip/README.md)
-- [Generated JSON Schemas](https://github.com/draiven-io/agentic-bus/tree/main/schemas)
+- [JSON Schemas](../spec/lip/schemas/)
 - Reference implementation: `draiven-io/agentic-bus`
 
 ---

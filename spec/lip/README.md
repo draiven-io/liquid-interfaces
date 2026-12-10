@@ -4,15 +4,13 @@
 
 **Status**: Draft  
 **Protocol version**: 0.3.0  
-**Last updated**: 2026-08
+**Last updated**: 2026-12
 
 > **Normative sources.** This document, §4.1 of the
 > [paper](https://arxiv.org/abs/2601.21993), and the
-> [reference implementation](https://github.com/draiven-io/agentic-bus)
-> describe one protocol. Where prose and schema disagree, the
-> [generated JSON Schemas](https://github.com/draiven-io/agentic-bus/tree/main/schemas)
-> are authoritative — they are produced from the implementation's models, so
-> they cannot drift from what actually goes over the wire.
+> [JSON Schemas](schemas/) describe one protocol. Where prose and schema
+> disagree, the schemas are authoritative: they are the machine-readable
+> contract that implementations validate their messages against.
 
 ---
 
@@ -460,7 +458,7 @@ Offers are returned under that same `session_id`.
 
 Every message is wrapped in the envelope defined above, and the payload of
 each type is specified by its
-[JSON Schema](https://github.com/draiven-io/agentic-bus/tree/main/schemas).
+[JSON Schema](schemas/).
 
 ### Agent Admission
 
@@ -656,8 +654,9 @@ exists to prevent.
 
 ## Appendices
 
-- **A. JSON Schema definitions** — [generated from the reference implementation](https://github.com/draiven-io/agentic-bus/tree/main/schemas).
-  Regenerate with `python -m app.core.protocol.export_schemas`; CI fails if
-  they drift from the models.
+- **A. JSON Schema definitions** — [`schemas/`](schemas/): the envelope and
+  one payload schema per message type, indexed by
+  [`index.json`](schemas/index.json). They change through the
+  [RFC process](../../rfcs/README.md), like the rest of the protocol.
 - [B. Protocol Examples](examples.md) *(planned)*
 - [C. Compatibility Guidelines](compatibility.md) *(planned)*

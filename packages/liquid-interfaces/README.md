@@ -166,7 +166,7 @@ coordinator's HTTP API, and open an issue if you need it here.
 
 ## Links
 
-- [Specification][spec] · [RFCs](https://github.com/draiven-io/liquid-interfaces/tree/main/rfcs) · [JSON Schemas](https://github.com/draiven-io/agentic-bus/tree/main/schemas)
+- [Specification][spec] · [RFCs](https://github.com/draiven-io/liquid-interfaces/tree/main/rfcs) · [JSON Schemas](https://github.com/draiven-io/liquid-interfaces/tree/main/spec/lip/schemas)
 - [agentic-bus](https://github.com/draiven-io/agentic-bus) — the reference coordinator and Python SDK
 - [liquidinterfaces.org](https://liquidinterfaces.org)
 
