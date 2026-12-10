@@ -5,7 +5,6 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![RFCs](https://img.shields.io/badge/RFCs-Open-green.svg)](rfcs/)
 [![npm](https://img.shields.io/npm/v/liquid-interfaces?label=npm)](https://www.npmjs.com/package/liquid-interfaces)
-[![PyPI](https://img.shields.io/pypi/v/agentic-bus?label=pypi)](https://pypi.org/project/agentic-bus/)
 
 **Liquid Interfaces** is an open standard for intent-driven, semantically negotiated interoperability in autonomous agent systems.
 
@@ -17,14 +16,13 @@ This repository hosts the core specifications, governance documents, and design 
 - **Worked example**: [an upsell that touches money and a customer](docs/worked-example-upsell.md) — the five evaluation points on one interaction
 - **Specifications**: [spec/](spec/)
 - **RFCs**: [rfcs/](rfcs/)
-- **Reference implementation**: [github.com/draiven-io/agentic-bus](https://github.com/draiven-io/agentic-bus)
-- **Python SDK**: [`pip install agentic-bus`](https://pypi.org/project/agentic-bus/)
 - **TypeScript SDK**: [`npm install liquid-interfaces`](https://www.npmjs.com/package/liquid-interfaces) — [source](packages/liquid-interfaces)
 - **Examples**: [examples/](examples/)
 - **Paper**: [arXiv:2601.21993](https://arxiv.org/abs/2601.21993)
 - **Website**: [liquidinterfaces.org](https://liquidinterfaces.org)
 - **Discussions**: [GitHub Discussions](https://github.com/draiven-io/liquid-interfaces/discussions)
 - **Issues**: [GitHub Issues](https://github.com/draiven-io/liquid-interfaces/issues)
+- **Agentic Bus**: Draiven's commercial runtime for LIP — [draiven.io](https://draiven.io)
 
 ---
 
@@ -296,17 +294,24 @@ In this model:
 
 ---
 
-## 🔧 Reference Implementations
+## 🔧 Implementations
 
-| Project | Description | Status |
-|---------|-------------|--------|
-| [Agentic Bus](https://github.com/draiven-io/agentic-bus) | Full coordination runtime: intent admission, semantic discovery, negotiation, IBAC governance, dynamic graph execution, dissolution. Ships a Python agent SDK, an MCP bridge, an admin dashboard and a CLI | Active |
+LIP is an open specification: anyone can build a coordinator or an agent from
+the documents in this repository, without permission and without a licence
+from anyone. Known implementations:
+
+| Project | Description | Licence |
+|---------|-------------|---------|
+| [liquid-interfaces (TypeScript)](packages/liquid-interfaces) | Agent-side client: register, offer, execute, dissolve. With a [runnable example](examples/typescript-agent) | Apache 2.0 |
+| [Agentic Bus](https://draiven.io) | Draiven's coordination runtime: intent admission, semantic discovery, negotiation, IBAC governance, dynamic graph execution, dissolution. Includes an MCP bridge, an admin console and a CLI | Commercial (Draiven) |
+
+To list another implementation here, open a pull request.
 
 > **Note on earlier names.** Work published before 2026 referred to a
 > *Semantic Bus* and a separate *LIP SDK*. Both were consolidated into
-> Agentic Bus; the agent SDK now lives in that repository under
-> `app/agents/base`. The protocol is *Liquid Interfaces Protocol (LIP)* and
-> the runtime is *Agentic Bus* — those are the only two names in use.
+> Agentic Bus, which is now Draiven's commercial runtime. The protocol is
+> *Liquid Interfaces Protocol (LIP)* and Draiven's runtime is *Agentic Bus* —
+> those are the only two names in use.
 
 ---
 
@@ -332,7 +337,7 @@ This works identically whether one agent or many are involved:
 
 ### Flow Planning
 
-The Semantic Bus uses **LLM-powered flow planning** (via LangGraph) to:
+A coordinator can use **LLM-powered flow planning** (for example, with LangGraph) to:
 
 1. Analyze the intent semantically
 2. Discover which registered agents can contribute
@@ -346,7 +351,7 @@ For multi-agent flows, the requester receives a single aggregated offer:
 ```python
 {
     "offer_id": "aggregated-uuid",
-    "provider_id": "agentic-bus",  # The coordinator manages the flow
+    "provider_id": "coordinator",  # The coordinator manages the flow
     "metadata": {
         "is_multi_agent_flow": True,
         "flow_agents": ["translator-agent", "summarizer-agent"],
@@ -399,7 +404,8 @@ This design embodies the Liquid Interfaces principle: **agents are participants 
    - [Liquid Interface Protocol (LIP)](spec/lip/README.md)
    - [Intent-Based Access Control (IBAC)](spec/ibac/README.md)
    - [View Registry Conventions](spec/views/README.md)
-3. Explore the [reference implementations](#-reference-implementations)
+3. Build an agent with the [TypeScript SDK](packages/liquid-interfaces), starting from the [example](examples/typescript-agent)
+4. See the [known implementations](#-implementations)
 
 ### For Contributors
 
@@ -415,7 +421,7 @@ We welcome contributions from the community! Whether you're:
 
 - Proposing new specifications via the RFC process
 - Improving documentation
-- Building reference implementations
+- Building implementations of the protocol
 - Sharing feedback and use cases
 
 Please read our [Contributing Guide](governance/CONTRIBUTING.md) and [Code of Conduct](governance/CODE_OF_CONDUCT.md) before participating.
