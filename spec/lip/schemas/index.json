@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://liquidinterfaces.org/schemas/0.3.0/index.json",
+  "title": "Liquid Interfaces Protocol schema index",
+  "x-lip-version": "0.3.0",
+  "envelope": "envelope.json",
+  "payloads": {
+    "register": "register-payload.json",
+    "registered": "registered-payload.json",
+    "intent": "intent-payload.json",
+    "offer": "offer-payload.json",
+    "accept": "accept-payload.json",
+    "reject": "reject-payload.json",
+    "execute": "execute-payload.json",
+    "complete": "complete-payload.json",
+    "dissolve": "dissolve-payload.json",
+    "event": "event-payload.json"
+  }
+}

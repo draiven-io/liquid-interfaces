@@ -2,7 +2,7 @@
 
 A second implementation of the agent side of the Liquid Interfaces Protocol,
 written from [`spec/lip/README.md`](../../spec/lip/README.md) and the
-[published JSON Schemas](https://github.com/draiven-io/agentic-bus/tree/main/schemas)
+[published JSON Schemas](../../spec/lip/schemas/)
 **without reference to the Python implementation**.
 
 That constraint is the point. A specification only becomes a standard when

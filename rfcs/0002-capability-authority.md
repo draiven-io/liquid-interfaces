@@ -412,7 +412,7 @@ is what actually fixes it; rejection is the backstop.
 
 - [LIP specification](../spec/lip/README.md) — §2, §7, §8, §9, §11, §13
 - [RFC 0001: The `register` Performative](0001-register-performative.md)
-- [Generated JSON Schemas](https://github.com/draiven-io/agentic-bus/tree/main/schemas)
+- [JSON Schemas](../spec/lip/schemas/)
 - Reference implementation: `draiven-io/agentic-bus`
 
 ---
