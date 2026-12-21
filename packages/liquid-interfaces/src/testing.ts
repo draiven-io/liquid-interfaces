@@ -54,12 +54,23 @@ export class LocalBus {
   private server: WebSocketServer | null = null;
   private socket: WebSocket | null = null;
   private waiters: ((envelope: Envelope) => void)[] = [];
+  private host = "127.0.0.1";
 
-  /** Bind to an ephemeral port on loopback. */
-  async start(): Promise<this> {
-    const server = new WebSocketServer({ port: 0, host: "127.0.0.1" });
+  /**
+   * Start listening. By default on an ephemeral port on loopback, which is
+   * what tests want; pass a port when something outside the process has to
+   * find the bus — an agent in another language, say.
+   */
+  async start(options: { port?: number; host?: string } = {}): Promise<this> {
+    this.host = options.host ?? "127.0.0.1";
+    const server = new WebSocketServer({ port: options.port ?? 0, host: this.host });
     this.server = server;
-    await new Promise<void>((resolve) => server.once("listening", () => resolve()));
+    // A port already in use surfaces as an error event, not as a throw;
+    // without this the promise would never settle.
+    await new Promise<void>((resolve, reject) => {
+      server.once("listening", () => resolve());
+      server.once("error", reject);
+    });
 
     server.on("connection", (socket: WebSocket, request: IncomingMessage) => {
       this.socket = socket;
@@ -79,7 +90,12 @@ export class LocalBus {
   }
 
   get uri(): string {
-    return `ws://127.0.0.1:${this.port}`;
+    return `ws://${this.host}:${this.port}`;
+  }
+
+  /** Whether an agent is connected right now. */
+  get connected(): boolean {
+    return this.socket?.readyState === 1;
   }
 
   /** Every message of a given performative, oldest first. */

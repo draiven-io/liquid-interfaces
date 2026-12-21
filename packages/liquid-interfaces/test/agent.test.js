@@ -392,6 +392,48 @@ describe("parseEnvelope", () => {
   });
 });
 
+describe("LocalBus", () => {
+  it("listens on the port it is given, so an outside agent can find it", async () => {
+    const probe = await new LocalBus().start();
+    const port = probe.port;
+    await probe.stop();
+
+    const bus = await new LocalBus().start({ port });
+    try {
+      assert.equal(bus.port, port);
+      assert.equal(bus.uri, `ws://127.0.0.1:${port}`);
+    } finally {
+      await bus.stop();
+    }
+  });
+
+  it("fails to start on a port already in use, instead of hanging", async () => {
+    const first = await new LocalBus().start();
+    try {
+      await assert.rejects(new LocalBus().start({ port: first.port }), /EADDRINUSE/);
+    } finally {
+      await first.stop();
+    }
+  });
+
+  it("knows whether an agent is connected", async () => {
+    const bus = await new LocalBus().start();
+    const agent = new LipAgent(
+      { agentId: "connected-probe", coordinatorUri: bus.uri, logger: SILENT_LOGGER },
+      recordingHandler(),
+    );
+    try {
+      assert.equal(bus.connected, false);
+      void agent.runForever();
+      await bus.waitFor("register");
+      assert.equal(bus.connected, true);
+    } finally {
+      await agent.stop();
+      await bus.stop();
+    }
+  });
+});
+
 after(async () => {
   // node:test keeps the process alive if a stray timer survives a failure.
   await sleep(50);

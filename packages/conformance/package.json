@@ -1,0 +1,54 @@
+{
+  "name": "liquid-interfaces-conformance",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Conformance suite for the Liquid Interfaces Protocol: grades an agent written in any language against the specification and its JSON Schemas",
+  "keywords": [
+    "lip",
+    "liquid-interfaces",
+    "conformance",
+    "agent",
+    "protocol"
+  ],
+  "homepage": "https://liquidinterfaces.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/draiven-io/liquid-interfaces.git",
+    "directory": "packages/conformance"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "lip-conformance": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup && node scripts/copy-schemas.mjs",
+    "test": "npm run build && node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "liquid-interfaces": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.12",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "ws": "^8.18.0"
+  }
+}

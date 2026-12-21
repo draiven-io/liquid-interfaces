@@ -133,20 +133,24 @@ carries the same name deliberately.
 
 ## Conformance
 
-This client is verified against the reference conformance suite:
+This client is verified against the
+[conformance kit](https://github.com/draiven-io/liquid-interfaces/tree/main/packages/conformance)
+that lives with the specification. From a clone of
+[liquid-interfaces](https://github.com/draiven-io/liquid-interfaces):
 
 ```bash
-pip install agentic-bus
-agbus conformance --port 9100
+npm install && npm run build
+npm run conformance -- --port 9100
 ```
 
 ```bash
 node your-agent.js ws://127.0.0.1:9100
 ```
 
-The suite grades an agent against the specification's MUST and SHOULD
-requirements and is protocol-only, so it does not care what language the agent
-is written in. This package passes it with no advisory warnings.
+The kit grades an agent against the specification's MUST and SHOULD
+requirements, judging payloads by the published JSON Schemas. It speaks only the
+protocol, so it does not care what language the agent is written in. This
+package passes it with no advisory warnings.
 
 ## Interoperability
 
