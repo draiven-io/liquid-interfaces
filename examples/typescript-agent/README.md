@@ -11,8 +11,10 @@ leaves out shows up here as a guess.
 
 ## Result
 
+Graded by the [conformance kit](../../packages/conformance):
+
 ```
-LIP 0.2.0 conformance — agent ts-weather-01
+LIP 0.3.0 conformance — agent ts-weather-01
 
   [PASS] LIP-REG-001  Sends `register` as the first message on a connection
   [PASS] LIP-REG-002  The register payload carries an agent_id and validates
@@ -25,8 +27,10 @@ LIP 0.2.0 conformance — agent ts-weather-01
   [PASS] LIP-MSG-003  Uses only performatives defined by the protocol
   [PASS] LIP-VER-001  Every message carries a protocol_version
   [PASS] LIP-MSG-002  Each payload matches the schema for its message type
+  [SKIP] LIP-ACK-001  Keeps serving when `registered` never arrives
+         not exercised in this run
 
-CONFORMANT (0 advisory warnings)
+CONFORMANT (0 advisory warning(s))
 ```
 
 Roughly 300 lines over one runtime dependency.
@@ -44,11 +48,13 @@ From the repository root:
 npm install && npm run build
 ```
 
-Against the conformance suite:
+Against the conformance kit, from the repository root:
 
 ```bash
-agbus conformance --port 9100
+npm run conformance -- --port 9100
 ```
+
+and, in another terminal, from this directory:
 
 ```bash
 node dist/agent.js ws://127.0.0.1:9100

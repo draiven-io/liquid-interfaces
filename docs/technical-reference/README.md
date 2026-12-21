@@ -41,9 +41,9 @@ document in the same commit**. The things most likely to go stale:
 
 | In the document | Read it from |
 |---|---|
-| Protocol version, performative list | `agentic_bus/core/protocol/envelope.py` |
+| Protocol version, performative list | `spec/lip/schemas/index.json` |
 | IBAC decisions, evaluation points, layer precedence | `agentic_bus/core/ibac/engine.py` |
-| Conformance requirement table (§6.2) | `agentic_bus/conformance.py` |
+| Conformance requirement table (§6.2) | `packages/conformance/src/requirements.ts` |
 | Test counts and line counts (§5) | `pytest -q`, `find … | wc -l` |
 | Shipped-versus-pending table (§9.1) | PyPI and npm, not memory |
 

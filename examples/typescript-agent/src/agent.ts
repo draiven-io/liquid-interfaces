@@ -3,7 +3,8 @@
  *
  *   npm start -- ws://127.0.0.1:9100
  *
- * Point it at a coordinator — or at `agbus conformance` — and it registers,
+ * Point it at a coordinator — or at the conformance kit, `npm run conformance`
+ * from the repository root — and it registers,
  * offers against intents, and executes when authorised.
  */
 

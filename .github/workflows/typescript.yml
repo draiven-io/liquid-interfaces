@@ -62,7 +62,7 @@ jobs:
         run: npm pack --dry-run
 
   conformance:
-    name: Conformance against the reference coordinator
+    name: Conformance of the TypeScript agent
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -72,38 +72,31 @@ jobs:
           node-version: "22"
           cache: npm
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
       - run: npm ci
+      # Builds the conformance kit too, with the published schemas copied in.
       - run: npm run build
 
-      - name: Install the reference implementation
-        # From main rather than PyPI: `agbus conformance` postdates the last
-        # release. Switch to the released package once it ships the command.
-        run: pip install "agentic-bus @ git+https://github.com/draiven-io/agentic-bus@main"
-
       - name: Grade the TypeScript agent against the specification
+        # The kit lives in this repository (packages/conformance) and judges
+        # payloads by spec/lip/schemas, so the check needs nothing but the spec.
         run: |
-          agbus conformance --port 9100 --wait 60 --json > report.json &
+          node packages/conformance/dist/cli.js --port 9100 --wait 60 --json > report.json &
           suite=$!
-          sleep 5
+          sleep 2
           node examples/typescript-agent/dist/agent.js ws://127.0.0.1:9100 &
           agent=$!
-          wait $suite
+          wait $suite || true
           kill $agent 2>/dev/null || true
 
           cat report.json
-          python -c "
-          import json, sys
-          report = json.load(open('report.json'))
-          failed = [r['id'] for r in report['results'] if r['status'] == 'FAIL']
-          if not report['conformant']:
-              sys.exit('not conformant; failed: ' + ', '.join(failed))
-          if not report['agent_id']:
-              sys.exit('no agent ever connected; the run proved nothing')
-          print('conformant as', report['agent_id'])
+          node -e "
+          const raw = require('fs').readFileSync('report.json', 'utf8');
+          if (!raw.trim()) throw new Error('no report: the suite stopped before grading (see above)');
+          const report = JSON.parse(raw);
+          const failed = report.results.filter((r) => r.status === 'FAIL').map((r) => r.id);
+          if (!report.agent_id) throw new Error('no agent ever connected; the run proved nothing');
+          if (!report.conformant) throw new Error('not conformant; failed: ' + failed.join(', '));
+          console.log('conformant as', report.agent_id);
           "
 
       - uses: actions/upload-artifact@v4

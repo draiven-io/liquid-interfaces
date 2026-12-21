@@ -17,6 +17,7 @@ This repository hosts the core specifications, governance documents, and design 
 - **Specifications**: [spec/](spec/)
 - **RFCs**: [rfcs/](rfcs/)
 - **TypeScript SDK**: [`npm install liquid-interfaces`](https://www.npmjs.com/package/liquid-interfaces) — [source](packages/liquid-interfaces)
+- **Conformance kit**: [packages/conformance](packages/conformance) — grades an agent in any language against the spec and its schemas
 - **Examples**: [examples/](examples/)
 - **Paper**: [arXiv:2601.21993](https://arxiv.org/abs/2601.21993)
 - **Website**: [liquidinterfaces.org](https://liquidinterfaces.org)
@@ -305,7 +306,9 @@ from anyone. Known implementations:
 | [liquid-interfaces (TypeScript)](packages/liquid-interfaces) | Agent-side client: register, offer, execute, dissolve. With a [runnable example](examples/typescript-agent) | Apache 2.0 |
 | [Agentic Bus](https://draiven.io) | Draiven's coordination runtime: intent admission, semantic discovery, negotiation, IBAC governance, dynamic graph execution, dissolution. Includes an MCP bridge, an admin console and a CLI | Commercial (Draiven) |
 
-To list another implementation here, open a pull request.
+To list another implementation here, open a pull request. Agents can show
+conformance with the [conformance kit](packages/conformance), which needs
+nothing but this repository.
 
 > **Note on earlier names.** Work published before 2026 referred to a
 > *Semantic Bus* and a separate *LIP SDK*. Both were consolidated into
@@ -405,7 +408,8 @@ This design embodies the Liquid Interfaces principle: **agents are participants 
    - [Intent-Based Access Control (IBAC)](spec/ibac/README.md)
    - [View Registry Conventions](spec/views/README.md)
 3. Build an agent with the [TypeScript SDK](packages/liquid-interfaces), starting from the [example](examples/typescript-agent)
-4. See the [known implementations](#-implementations)
+4. Check it with the [conformance kit](packages/conformance)
+5. See the [known implementations](#-implementations)
 
 ### For Contributors
 
